@@ -1,0 +1,32 @@
+{
+  "name": "charcoal-dev/charsets-sanitizer",
+  "description": "Charset sanitizer utility for Charcoal Apps",
+  "type": "library",
+  "homepage": "https://github.com/charcoal-dev/charsets-sanitizer",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Furqan A. Siddiqui",
+      "email": "hello@furqansiddiqui.com",
+      "homepage": "https://www.furqansiddiqui.com",
+      "role": "Author"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "charcoal-dev/charsets": "^0.2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Charcoal\\Charsets\\Sanitizer\\": [
+        "src"
+      ]
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Charcoal\\Charsets\\Sanitizer\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev"
+}
