@@ -53,7 +53,9 @@ class Utf8Sanitizer extends AbstractSanitizer
     {
         if ($this->unicodeCharsets) {
             if (!Utf8Helper::validate($result, $this->allowSpaces, $this->allowAscii, ...$this->unicodeCharsets)) {
-                throw new CharsetSanitizerException(CharsetSanitizerError::CHARSET_ERROR);
+                throw new CharsetSanitizerException(CharsetSanitizerError::CHARSET_ERROR,
+                    subject: $this->onErrorCaptureSubject ? $result : null
+                );
             }
         }
 
