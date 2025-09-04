@@ -44,7 +44,10 @@ class AsciiSanitizer extends AbstractSanitizer
         };
 
         if (!$charsetCheck) {
-            throw new CharsetSanitizerException(CharsetSanitizerError::CHARSET_ERROR);
+            throw new CharsetSanitizerException(
+                CharsetSanitizerError::CHARSET_ERROR,
+                subject: $this->onErrorCaptureSubject ? $result : null
+            );
         }
 
         return $result;
