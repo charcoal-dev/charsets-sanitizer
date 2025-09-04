@@ -14,7 +14,8 @@
   ],
   "require": {
     "php": "^8.3",
-    "charcoal-dev/charsets": "^0.2.0"
+    "charcoal-dev/charsets": "^0.2.0",
+    "charcoal-dev/base": "^0.2.0"
   },
   "autoload": {
     "psr-4": {
