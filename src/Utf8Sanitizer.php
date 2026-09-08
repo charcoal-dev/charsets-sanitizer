@@ -28,6 +28,7 @@ class Utf8Sanitizer extends AbstractSanitizer
     public function __construct(
         public bool $allowAscii = true,
         public bool $allowSpaces = true,
+        public bool $multiLine = false,
         bool        $onErrorCaptureSubject = false,
     )
     {
@@ -52,7 +53,7 @@ class Utf8Sanitizer extends AbstractSanitizer
     protected function validateCharset(string $result): string
     {
         if ($this->unicodeCharsets) {
-            if (!Utf8Helper::validate($result, $this->allowSpaces, $this->allowAscii, ...$this->unicodeCharsets)) {
+            if (!Utf8Helper::validate($result, $this->allowSpaces, $this->allowAscii, $this->multiLine, ...$this->unicodeCharsets)) {
                 throw new CharsetSanitizerException(CharsetSanitizerError::CHARSET_ERROR,
                     subject: $this->onErrorCaptureSubject ? $result : null
                 );
